@@ -1,0 +1,5 @@
+# Only for laptops with an NVIDIA graphics card, and only for the big Hinglish ears (models\hinglish-big).
+# These let the ears run on the graphics card, which makes them fast and more accurate. About 1 GB.
+# Install:   .venv\Scripts\python.exe -m pip install -r requirements-nvidia.txt
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.29.0.40

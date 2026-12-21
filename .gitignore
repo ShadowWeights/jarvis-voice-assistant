@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+# The AI models are big (hundreds of MB), so they are downloaded, not stored on GitHub.
+models/
+# Private voice recordings from the ears test. Never upload these.
+my_voice_test/
+
+# What Jarvis remembers about you (your name). Private: never upload it.
+memory.json
+# Jarvis's diary of what he heard and did. It is only written when DIARY = True in jarvis.py (it is switched off).
+# Private: never upload it.
+jarvis_log.txt
+# Sentences Jarvis has already spoken, kept as sound so he can say them again at once.
+voice_cache/
+# Recordings of your own voice. They are only kept when KEEP is more than 0 in ears.py (it is 0: nothing is kept).
+# Private: never upload them.
+heard/
+settings.json

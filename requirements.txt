@@ -1,0 +1,42 @@
+# Packages that Jarvis needs. Setup.bat installs them for you.
+# By hand:   .venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# Jarvis's voice: an AI voice model that runs on the laptop, no internet needed.
+supertonic==1.3.1
+
+# Jarvis's ears: Whisper turns speech into text, sounddevice reads the microphone.
+faster-whisper==1.2.1
+ctranslate2==4.9.2
+sounddevice==0.5.6
+
+# The second listener: an English-only model that checks what Whisper heard. Two listeners make fewer mistakes.
+# Its files (about 630 MB) live in  models\english-parakeet . If that folder is missing, Jarvis still works,
+# with the first listener alone.
+onnx-asr==0.13.0
+# (onnxruntime also runs the wake ear's three small "Hey Jarvis" models in  models\wake , see wake.py)
+onnxruntime==1.32.0
+
+# Jarvis's senses: reads the battery, the processor, the memory and the running apps. It only reads.
+psutil==7.2.2
+
+# The bridge to Windows' media controls: lets Jarvis pause, resume and check music.
+winrt-runtime==4.2.1
+winrt-Windows.Media.Control
+winrt-Windows.Foundation
+winrt-Windows.Foundation.Collections
+
+# Jarvis's eyes: the bridge to Windows' own text reader (OCR), which reads the words on the screen around the
+# mouse pointer. If these are missing, Jarvis still looks, but the slow way (the AI brain studies a picture).
+winrt-Windows.Media.Ocr
+winrt-Windows.Graphics.Imaging
+winrt-Windows.Globalization
+winrt-Windows.Storage.Streams
+
+# (Laptops with an NVIDIA graphics card can use the big, more accurate ears: see requirements-nvidia.txt and README.md.)
+# The ad skipper (adskip.py) presses YouTube's Skip button through Windows' accessibility system:
+comtypes==1.5.0
+# The speaker ear (wake.py) hears what the laptop plays, so a video saying "Jarvis" does not wake him:
+soundcard==0.4.6
+
+# Jarvis's window (face.py): paints the glow, the glass cards and his icon
+pillow==13.0.0
